@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="馋停：减肥期间嘴馋时的 Android 刹车小工具。先分清真饿还是嘴馋，再把这一口的代价算清楚。完全离线、无账号、无网络权限。" />
+    <meta name="theme-color" content="#0c0b0a" />
+    <title>馋停 · v2.1 嘴馋刹车</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top"><img src="assets/icon.png" alt="" /><span>馋停</span></a>
+        <nav>
+          <a href="#download">下载</a>
+          <a href="#features">功能</a>
+          <a href="#usage">使用方式</a>
+          <a href="#tech">技术</a>
+          <a href="#changelog">版本</a>
+        </nav>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色">☀</button>
+        <a class="repo-btn" href="https://github.com/xinglight7/crave-pause" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap">
+        <section class="hero">
+          <div>
+            <div class="eyebrow">v2.1 · ANDROID 7.0+</div>
+            <h1>嘴馋的时候，<br /><em>先停十秒。</em></h1>
+            <p class="lead">
+              馋停是一个完全离线的 Android 小工具。想吃东西的时候，先答 6 个小问题，分清「真饿」还是「嘴馋」；
+              还是想吃，就把这一口的代价——大卡、进度、脂肪、白费几天、要动多久——算清楚再决定。
+            </p>
+            <div class="actions">
+              <a class="btn-primary" href="downloads/crave-pause.apk" download="crave-pause.apk">下载 Android APK <b>↓</b></a>
+              <a class="btn-ghost" href="#features">先看看功能</a>
+            </div>
+            <div class="chips">
+              <span>离线无网络权限</span>
+              <span>无账号</span>
+              <span>数据只存本机</span>
+              <span>v2.1 · versionCode 3</span>
+            </div>
+          </div>
+
+          <div class="phone-wrap" aria-hidden="true">
+            <div class="phone">
+              <div class="screen">
+                <div class="s-top"><span>馋停</span><span>今天</span></div>
+                <div class="s-card">
+                  <div class="s-label">这一口 = 全糖珍珠奶茶 · 1 杯</div>
+                  <div class="s-big">420<small>大卡</small></div>
+                  <div class="s-bar"><i></i></div>
+                  <div class="s-row"><span>抵掉今天进度</span><b>84%</b></div>
+                  <div class="s-row"><span>脂肪</span><b>≈ 55 g</b></div>
+                  <div class="s-row"><span>白费努力</span><b>0.8 天</b></div>
+                  <div class="s-row"><span>快走消耗</span><b>74 分钟</b></div>
+                </div>
+                <div class="s-card">
+                  <div class="s-row"><span>今日已省下</span><b>1 次</b></div>
+                  <div class="s-row"><span>连续忍住</span><b>3 天</b></div>
+                </div>
+                <div class="s-btns"><span class="on">我忍住了</span><span>再等 10 分钟</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="download-panel" id="download">
+          <div>
+            <div class="eyebrow">DOWNLOAD</div>
+            <h2>下载安装，直接开始。</h2>
+            <p>
+              当前版本 <strong>v2.1</strong>（versionCode 3），包名 <code>com.dsh.chanting</code>，
+              体积约 61 KB，Android 7.0（API 24）及以上。只声明了振动权限，没有网络权限。
+            </p>
+            <div class="actions">
+              <a class="btn-primary" href="downloads/crave-pause.apk" download="crave-pause.apk">下载 Android APK <b>↓</b></a>
+              <a class="btn-ghost" href="https://github.com/xinglight7/crave-pause/releases/tag/latest-apk" target="_blank" rel="noreferrer">latest-apk Release ↗</a>
+            </div>
+            <div class="download-meta">
+              <span>v2.1</span><span>versionCode 3</span><span>com.dsh.chanting</span><span>GitHub Actions 自动构建</span>
+            </div>
+          </div>
+          <ol class="install-guide">
+            <li><b>01</b><div><strong>下载 APK</strong><p>点下载按钮，从本展示页直接取安装包。</p></div></li>
+            <li><b>02</b><div><strong>安装</strong><p>手机允许「安装未知来源应用」后点开安装。</p></div></li>
+            <li><b>03</b><div><strong>打开就能用</strong><p>不用登录、不用联网，数据只保存在本机。</p></div></li>
+          </ol>
+        </section>
+
+        <div class="stats">
+          <article><strong>53</strong><span>条常见食物</span></article>
+          <article><strong>7</strong><span>项运动 MET 换算</span></article>
+          <article><strong>6</strong><span>个必要性小问题</span></article>
+          <article><strong>2.1</strong><span>当前版本</span></article>
+        </div>
+
+        <section class="block" id="features">
+          <div class="sec-head">
+            <div class="k">01 / 功能</div>
+            <h2>先分清真饿还是嘴馋，再算代价。</h2>
+            <p>不是记账本，也不是节食表。它只做一件事：在想吃的那一刻，把选择摊开给你看。</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature wide">
+              <div class="ico">问</div>
+              <h3>6 问必要性判断</h3>
+              <p>饿从哪来 / 上一顿多久 / 今天喝水了吗 / 想吃哪类 / 吃完会怎样 / 有多想吃——给出「真饿 / 半饿 / 嘴馋」三态结论。返回上一题改答不会重复计分。</p>
+            </article>
+            <article class="feature">
+              <div class="ico">等</div>
+              <h3>先等 10 分钟</h3>
+              <p>嘴馋时先给一段 10 分钟倒计时。忍住了就记一次「省下 X 大卡」。</p>
+            </article>
+            <article class="feature">
+              <div class="ico">算</div>
+              <h3>代价页</h3>
+              <p>大卡、抵掉今天进度 %、约多少克脂肪、白费几天努力、吃掉已省下的多少 %，以及 7 项运动各要动多久。</p>
+            </article>
+            <article class="feature">
+              <div class="ico">选</div>
+              <h3>53 条食物库</h3>
+              <p>支持搜索、分类和自定义食物（可删），份数 0.5 步进可调。首页也能跳过问卷直接看食物热量。</p>
+            </article>
+            <article class="feature wide">
+              <div class="ico">记</div>
+              <h3>今天 / 记录 / 我的</h3>
+              <p>今日统计与脚印、历史记录（清空需二次确认）；「我的」里可改体重和每日缺口（300 / 500 / 700 快捷），并切换深色琥珀橙与浅色青瓷绿主题。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="usage">
+          <div class="sec-head">
+            <div class="k">02 / 使用方式</div>
+            <h2>想吃的那一刻，走一遍。</h2>
+            <p>从首页「我有点想吃东西」开始，整个过程不到一分钟。</p>
+          </div>
+          <div class="flow">
+            <article>
+              <span class="tag">第 1 步</span>
+              <h3>答 6 个小问题</h3>
+              <p>判断是真饿、半饿还是嘴馋。返回上一题会回显你上次的选择。</p>
+            </article>
+            <article>
+              <span class="tag">第 2 步</span>
+              <h3>真饿就正经吃</h3>
+              <p>真饿时给出低负担替换表（水煮蛋、酸奶、蔬菜汤…）；嘴馋时先等 10 分钟。</p>
+            </article>
+            <article>
+              <span class="tag">第 3 步</span>
+              <h3>还是想吃，就看代价</h3>
+              <p>选食物、调份数，看看这一口抵掉今天多少进度、要动多久，然后决定忍住还是吃。</p>
+            </article>
+          </div>
+          <div class="code-card">
+            <pre><code>今天 → 我有点想吃东西 → 6 问 → 真饿 / 半饿 / 嘴馋
+                                   → 嘴馋 → 10 分钟倒计时
+                                            → 还是想吃 → 选食物（53 条 + 搜索 + 自定义）
+                                                          → 代价页（份数 0.5 可调）
+                                                              → 我忍住了 ✓ / 再等 10 分钟 / 还是吃了…</code></pre>
+          </div>
+          <p class="note">安卓硬件返回键会逐级退回上一页（代价页 → 选食物、第 2 题 → 第 1 题…），不会一下退出 App。</p>
+        </section>
+
+        <section class="block" id="tech">
+          <div class="sec-head">
+            <div class="k">03 / 技术实现</div>
+            <h2>一个原生壳 + 一页离线界面。</h2>
+            <p>不依赖第三方库，也不依赖 Gradle。</p>
+          </div>
+          <div class="tech-list">
+            <article>
+              <h3>原生 WebView 壳</h3>
+              <p><code>MainActivity.java</code> 注册虚拟域名 <code>https://chanting.local/</code>，用 <code>shouldInterceptRequest</code> 从 APK 的 <code>assets/</code> 读页面，不发起任何网络请求。</p>
+            </article>
+            <article>
+              <h3>单文件界面</h3>
+              <p><code>assets/index.html</code> 内含全部 CSS 与原生 JS；记录和设置存 <code>localStorage</code>；JS 桥 <code>AndroidBridge.setTheme</code> 同步系统状态栏颜色。</p>
+            </article>
+            <article>
+              <h3>数值口径</h3>
+              <p>运动：<code>分钟 = 千卡 × 200 ÷ (MET × 3.5 × 体重kg)</code>；脂肪：<code>千卡 ÷ 7.7 g</code>；进度：<code>热量 ÷ 每日缺口 × 100%</code>。</p>
+            </article>
+            <article>
+              <h3>免 Gradle 构建 + Actions</h3>
+              <p><code>build-apk.sh</code> 用 <code>aapt2 / javac / d8 / zipalign / apksigner</code> 直接出包；push main、v* 标签、手动运行都会触发构建并更新 <code>latest-apk</code> Release。</p>
+            </article>
+          </div>
+          <div class="code-card">
+            <pre><code>git clone https://github.com/xinglight7/crave-pause.git
+cd crave-pause
+
+# 自备签名密钥（不要提交到仓库）
+export KS_PATH=/path/to/keystore.jks
+export KS_PASS=*** KEY_ALIAS=*** KEY_PASS=***
+bash ./build-apk.sh</code></pre>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="split">
+            <article class="panel">
+              <span>PRIVACY</span>
+              <h2>权限很窄，数据留在本机。</h2>
+              <p>应用没有任何联网能力，也没有账号系统。</p>
+              <ul>
+                <li>只声明 <code>VIBRATE</code>（振动反馈）权限，没有网络权限</li>
+                <li>体重、缺口、记录、自定义食物只存在本机 WebView 的 <code>localStorage</code></li>
+                <li><code>allowBackup="false"</code>、<code>fullBackupContent="false"</code>，不参与系统自动备份</li>
+                <li>没有统计 SDK、没有后台服务；卸载或清除数据会丢失本地记录</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <span>BOUNDARIES</span>
+              <h2>已知限制。</h2>
+              <ul>
+                <li>食物热量是常见份量的参考值，个体、做法、品牌差异会有出入</li>
+                <li>运动消耗按 MET 公式估算，未考虑个人代谢差异</li>
+                <li>没有通知 / 定时提醒</li>
+                <li>设置页未保存输入可能被主题切换或缺口快捷操作冲掉</li>
+                <li>搜索时每输入一个字整页重新渲染；从结论进选食物后按返回会回到首页</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" id="changelog">
+          <div class="sec-head">
+            <div class="k">04 / 版本与更新说明</div>
+            <h2>Changelog</h2>
+            <p>版本号与改动对应仓库中的 <code>AndroidManifest.xml</code> 与源码。</p>
+          </div>
+          <div class="changelog">
+            <article class="change current">
+              <div class="head"><h3>v2.1</h3><span class="badge">当前版本 · versionCode 3</span></div>
+              <ul>
+                <li>修复：问卷返回上一题改答会重复计分，改为按每题最后一次选择重算；返回时回显上次选项</li>
+                <li>修复：<code>AndroidManifest.xml</code> 补上 <code>VIBRATE</code> 权限，轻震动反馈生效</li>
+                <li>新增：食物库补上「苏打饼干（🍘 / 1 包 100g / 430 大卡）」，零食类共 53 条</li>
+                <li>沿用 v2.0 后期修正：浅色主题按钮与次要文字对比度、「吃了」结果页的运动找回换算</li>
+              </ul>
+            </article>
+            <article class="change">
+              <div class="head"><h3>v2.0</h3><span class="badge">versionCode 2</span></div>
+              <ul>
+                <li>把三版原型整合成一个 App：深色琥珀橙默认主题、6 问三态判断、10 分钟倒计时、食物库与自定义、代价页、浅色青瓷绿主题、底部三栏</li>
+                <li>增加硬件返回键逐级返回、自定义食物删除、浅色状态栏联动</li>
+              </ul>
+            </article>
+            <article class="change">
+              <div class="head"><h3>v1.0</h3><span class="badge">首个版本</span></div>
+              <ul>
+                <li>深色琥珀橙视觉、6 问必要性判断、代价页、10 分钟倒计时</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="cta">
+          <span>CRAVE PAUSE</span>
+          <h2>下次想吃的时候，先打开它。</h2>
+          <p>源码、自动构建和版本发布都在 GitHub 仓库里。</p>
+          <div class="actions">
+            <a class="btn-primary" href="downloads/crave-pause.apk" download="crave-pause.apk">直接下载 APK <b>↓</b></a>
+            <a class="btn-ghost" href="https://github.com/xinglight7/crave-pause" target="_blank" rel="noreferrer">查看 GitHub ↗</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>馋停 · v2.1 · com.dsh.chanting</span>
+        <a href="https://xinglight7.github.io/">返回 XingLight 个人主页 →</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById("themeBtn");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        function apply(theme) {
+          root.setAttribute("data-theme", theme);
+          btn.textContent = theme === "light" ? "☾" : "☀";
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f1f5f3" : "#0c0b0a");
+        }
+        var saved = null;
+        try { saved = localStorage.getItem("cp-theme"); } catch (e) {}
+        apply(saved === "light" ? "light" : "dark");
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          apply(next);
+          try { localStorage.setItem("cp-theme", next); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

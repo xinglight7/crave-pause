@@ -1,0 +1,100 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/downloads/**'
+      - 'docs/**'
+  tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "build-tools;34.0.0" "platforms;android-34"
+          {
+            echo "ANDROID_HOME=$SDK_ROOT"
+            echo "ANDROID_SDK_ROOT=$SDK_ROOT"
+          } >> "$GITHUB_ENV"
+
+      - name: Prepare signing key
+        run: |
+          if [ -z "${{ secrets.CRAVE_KS_B64 }}" ]; then
+            echo "::error::缺少签名密钥 Secret CRAVE_KS_B64，已停止构建（不会改用临时签名）。"
+            exit 1
+          fi
+          echo "${{ secrets.CRAVE_KS_B64 }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          {
+            echo "KS_PATH=$RUNNER_TEMP/keystore.jks"
+            echo "KS_PASS=${{ secrets.CRAVE_KS_PASS }}"
+            echo "KEY_ALIAS=${{ secrets.CRAVE_KEY_ALIAS }}"
+            echo "KEY_PASS=${{ secrets.CRAVE_KEY_PASS }}"
+          } >> "$GITHUB_ENV"
+
+      - name: Build
+        run: bash ./build-apk.sh
+
+      - name: Verify APK
+        run: |
+          APK=build/crave-pause.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --min-sdk-version 24 "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK" | grep -E "^package:|^sdkVersion|^targetSdkVersion"
+          sha256sum "$APK"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crave-pause-apk
+          path: build/crave-pause.apk
+
+      - name: Publish GitHub Release (latest-apk)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          target_commitish: ${{ github.sha }}
+          name: 馋停 v2.1 · 最新安装包
+          body: |
+            馋停 v2.1（versionCode 3），Android 7.0 及以上，完全离线。
+            本安装包使用固定签名密钥构建，可直接覆盖安装旧版本。
+            直接下载：https://xinglight7.github.io/crave-pause/downloads/crave-pause.apk
+          files: build/crave-pause.apk
+          make_latest: true
+
+      - name: Sync APK to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/downloads
+          cp build/crave-pause.apk docs/downloads/crave-pause.apk
+          git add docs/downloads/crave-pause.apk
+          if git diff --cached --quiet -- docs/downloads/crave-pause.apk; then
+            echo "APK on Pages is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update direct-download APK [skip ci]"
+          git push origin HEAD:main
